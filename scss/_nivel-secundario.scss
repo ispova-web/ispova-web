@@ -168,12 +168,13 @@
 // main.js). Ya no es una barra que se desplaza.
 .ns-mvv-scroll {
   --mvv-w: min(300px, 76vw); // ancho de cada card (en celu se asoman las de los costados)
-  @include bp(md) { --mvv-w: clamp(240px, 28vw, 350px); }
+  @include bp(md) { --mvv-w: clamp(240px, 29.5vw, 375px); }
 
   display: flex;
-  align-items: flex-start;
+  align-items: stretch; // las 3 cards miden lo mismo de alto, aunque el texto de una sea más largo
   justify-content: center;
   gap: $space-3;
+  @include bp(md) { gap: $space-2; } // cards más anchas: menos espacio entre ellas para que las 3 entren
   overflow: hidden;
   // Colchón arriba para que la card del medio pueda "subir" sin recortarse,
   // y abajo para que no se corte su sombra.
@@ -219,11 +220,22 @@
   h3 { font-size: clamp(20px, 2.3vw, 29px); text-align: center; text-transform: uppercase; letter-spacing: 0.02em; }
 
   img {
-    width: clamp(64px, 7vw, 91px);
+    width: clamp(44px, 4.8vw, 62px);
     border-radius: 50%;
     border: 1px solid black; padding: 6px;
     object-fit: contain; background: $color-white;
   }
+}
+
+// Párrafo debajo de la imagen de cada card.
+.ns-mvv-card__text {
+  margin: $space-2 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: $color-ink-soft;
+  text-align: center;
+
+  &:first-of-type { margin-top: $space-3; }
 }
 
 .ns-tramite-row {

@@ -78,8 +78,10 @@
   display: grid;
   gap: $space-4;
 
-  @include bp(md) { grid-template-columns: repeat(3, 1fr); }
+  @include bp(md) { grid-template-columns: repeat(3, minmax(0, 1fr)); } // minmax(0,…): que las fotos no ensanchen su columna
 }
+
+.hist-gallery { min-width: 0; }
 
 .hist-gallery__label {
   background: $color-line;
@@ -94,17 +96,49 @@
 }
 
 .hist-gallery__frame {
+  position: relative; // las flechas van encima de la foto, así la foto ocupa todo el ancho
   display: flex;
   align-items: center;
-  gap: $space-2;
+}
 
-  .img-placeholder { aspect-ratio: 1; flex: 1; min-height: 0; }
+// Pista del carrusel: las fotos van una al lado de otra y se pasan con las
+// flechas (o deslizando con el dedo). Para sumar una foto, pegá otro <img>
+// dentro de .hist-gallery__track.
+.hist-gallery__track {
+  display: flex;
+  flex: 1;
+  min-width: 0;            // sin esto las fotos ensanchan la columna
+  aspect-ratio: 3 / 2;     // las fotos son apaisadas (900x614)
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  border-radius: $radius-sm;
+  background: $color-charcoal-soft;
+
+  &::-webkit-scrollbar { display: none; }
+
+  > * {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
+  }
+
+  img { display: block; object-fit: cover; cursor: zoom-in; }
+  img[src=""] { visibility: hidden; } // sin link todavía: no mostrar el ícono de imagen rota
+
+  .img-placeholder { min-height: 0; border: none; border-radius: 0; }
 }
 
 .hist-gallery__nav {
-  flex-shrink: 0;
-  width: 34px;
-  height: 34px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  box-shadow: $shadow-pop;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background: $color-white;
   border: 1px solid $color-line;
@@ -115,6 +149,9 @@
   svg { width: 14px; height: 14px; color: $color-ink-soft; }
 
   &:hover { background: $color-orange; border-color: $color-orange; svg { color: $color-white; } }
+
+  &[data-slider-prev] { left: $space-2; }
+  &[data-slider-next] { right: $space-2; }
 }
 
 // --- Fundadora ---
@@ -128,7 +165,7 @@
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
   margin-bottom: -$space-4; // achica el espacio que deja el padding de la section antes del footer
-  padding: $space-5 $space-4;
+  padding: $space-4;
 }
 
 .hist-founder__name {
@@ -137,7 +174,59 @@
   text-transform: uppercase;
   letter-spacing: 0.02em;
   color: $color-ink;
-  margin-bottom: 0.7rem;
+  margin-bottom: 1.2rem;
+}
+
+// Foto cuadrada de la fundadora. Mientras no tenga link se ve el cartel
+// "Foto — a subir" (la foto lo tapa cuando se carga).
+.hist-founder__photo {
+  position: relative;
+  // El ancho depende del alto de la pantalla: nombre + foto + frase entran en una
+  // sola pantalla sin scrollear (la foto es 4:5; ~290px es lo que ocupan el header,
+  // el nombre, la frase y los márgenes). Tope: 360px.
+  width: min(360px, max(180px, calc((100vh - 290px) * 0.8)));
+  width: min(360px, max(180px, calc((100dvh - 290px) * 0.8)));
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin: 0 auto 1rem;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  background: $color-white;
+  border: 4px solid $color-white;
+  box-shadow: 0 0 0 3px $color-orange, 0 8px 20px rgba(0, 0, 0, 0.18);
+
+  &::before {
+    content: "Foto — a subir";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $color-ink-soft;
+    background: $color-paper;
+  }
+
+  img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; // (sólo actúa mientras el recuadro es cuadrado, sin foto cargada)
+  }
+
+  img[src=""] { visibility: hidden; }
+
+  // Con la foto cargada el recuadro deja de ser cuadrado: es un poco más
+  // alto que ancho (4:5). La foto se ve a todo el ancho, sin zoom, y se
+  // recorta solamente un poco de ABAJO (queda alineada arriba).
+  &:has(img:not([src=""])) {
+    aspect-ratio: 4 / 5;
+    &::before { display: none; }
+    img { object-position: 50% 0; }
+  }
 }
 
 .hist-founder__role {

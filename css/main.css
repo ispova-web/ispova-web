@@ -1583,8 +1583,12 @@ textarea:focus-visible {
 }
 @media (min-width: 800px) {
   .hist-gallery-set {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+.hist-gallery {
+  min-width: 0;
 }
 
 .hist-gallery__label {
@@ -1600,20 +1604,54 @@ textarea:focus-visible {
 }
 
 .hist-gallery__frame {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 0.8rem;
 }
-.hist-gallery__frame .img-placeholder {
-  aspect-ratio: 1;
+
+.hist-gallery__track {
+  display: flex;
   flex: 1;
+  min-width: 0;
+  aspect-ratio: 3/2;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  border-radius: 10px;
+  background: #34302C;
+}
+.hist-gallery__track::-webkit-scrollbar {
+  display: none;
+}
+.hist-gallery__track > * {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+}
+.hist-gallery__track img {
+  display: block;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+.hist-gallery__track img[src=""] {
+  visibility: hidden;
+}
+.hist-gallery__track .img-placeholder {
   min-height: 0;
+  border: none;
+  border-radius: 0;
 }
 
 .hist-gallery__nav {
-  flex-shrink: 0;
-  width: 34px;
-  height: 34px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  box-shadow: 0 16px 40px rgba(33, 29, 26, 0.16);
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background: #FFFFFF;
   border: 1px solid #E9DCC9;
@@ -1633,6 +1671,12 @@ textarea:focus-visible {
 .hist-gallery__nav:hover svg {
   color: #FFFFFF;
 }
+.hist-gallery__nav[data-slider-prev] {
+  left: 0.8rem;
+}
+.hist-gallery__nav[data-slider-next] {
+  right: 0.8rem;
+}
 
 .hist-founder {
   background: #FFFDF8;
@@ -1643,7 +1687,7 @@ textarea:focus-visible {
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
   margin-bottom: -1.8rem;
-  padding: 2.6rem 1.8rem;
+  padding: 1.8rem;
 }
 
 .hist-founder__name {
@@ -1652,7 +1696,53 @@ textarea:focus-visible {
   text-transform: uppercase;
   letter-spacing: 0.02em;
   color: #2A211A;
-  margin-bottom: 0.7rem;
+  margin-bottom: 1.2rem;
+}
+
+.hist-founder__photo {
+  position: relative;
+  width: min(360px, max(180px, (100vh - 290px) * 0.8));
+  width: min(360px, max(180px, (100dvh - 290px) * 0.8));
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin: 0 auto 1rem;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 4px solid #FFFFFF;
+  box-shadow: 0 0 0 3px #F2790C, 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+.hist-founder__photo::before {
+  content: "Foto — a subir";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6B6058;
+  background: #FFFDF8;
+}
+.hist-founder__photo img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hist-founder__photo img[src=""] {
+  visibility: hidden;
+}
+.hist-founder__photo:has(img:not([src=""])) {
+  aspect-ratio: 4/5;
+}
+.hist-founder__photo:has(img:not([src=""]))::before {
+  display: none;
+}
+.hist-founder__photo:has(img:not([src=""])) img {
+  object-position: 50% 0;
 }
 
 .hist-founder__role {
@@ -3192,14 +3282,21 @@ textarea:focus-visible {
 }
 @media (min-width: 800px) {
   .ns-mvv-scroll {
-    --mvv-w: clamp(240px, 28vw, 350px);
+    --mvv-w: clamp(240px, 29.5vw, 375px);
   }
 }
 .ns-mvv-scroll {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   justify-content: center;
   gap: 1.2rem;
+}
+@media (min-width: 800px) {
+  .ns-mvv-scroll {
+    gap: 0.8rem;
+  }
+}
+.ns-mvv-scroll {
   overflow: hidden;
   padding: 70px 0 44px;
 }
@@ -3241,12 +3338,23 @@ textarea:focus-visible {
   letter-spacing: 0.02em;
 }
 .ns-mvv-card__head img {
-  width: clamp(64px, 7vw, 91px);
+  width: clamp(44px, 4.8vw, 62px);
   border-radius: 50%;
   border: 1px solid black;
   padding: 6px;
   object-fit: contain;
   background: #FFFFFF;
+}
+
+.ns-mvv-card__text {
+  margin: 0.8rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #6B6058;
+  text-align: center;
+}
+.ns-mvv-card__text:first-of-type {
+  margin-top: 1.2rem;
 }
 
 .ns-tramite-row {
