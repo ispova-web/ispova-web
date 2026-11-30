@@ -393,21 +393,6 @@
   }
 }
 
-// Misión/Valores/Visión de Nivel Secundario: el scrollbar nativo del
-// carrusel (estilado en _nivel-secundario.scss) no se ve en celu — se
-// oculta y se muestra la barra propia de abajo en su lugar.
-@include below(799px) {
-  .ns-mvv-scroll {
-    scrollbar-width: none;
-    &::-webkit-scrollbar { display: none; }
-  }
-
-  #nsMvvScroll + .scroll-progress {
-    display: block;
-    max-width: 300px;
-  }
-}
-
 // Trámites (círculo + cartel con el nombre). El cartel tenía ancho fijo
 // (329px / 410px) y en tablet/celu se salía de la columna.
 @include below(1099px) {

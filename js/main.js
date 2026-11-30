@@ -17,6 +17,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initEdFilter();
   initModal();
   initScrollProgress();
+  initSliders();
+  initLightbox();
+  initVideoBlur();
 });
 
 /* ---------- Navegación (mobile + dropdown) ---------- */
@@ -133,7 +136,7 @@ function initCarousel() {
 
   function resetTimer() {
     clearInterval(timer);
-    timer = setInterval(next, 5000);
+    timer = setInterval(next, 3000);
   }
 
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -266,48 +269,108 @@ function initScrollReveal() {
 /* ---------- Carrusel Misión / Valores / Visión (Nivel Secundario) ---------- */
 function initMvvCarousel() {
   document.querySelectorAll('.ns-mvv-scroll').forEach(container => {
-    const cards = Array.from(container.querySelectorAll('.ns-mvv-card'));
-    if (!cards.length) return;
+    if (container.querySelectorAll('.ns-mvv-card').length < 3) return;
 
-    const MAX_LIFT = 34;   // px que sube la card centrada
-    const MIN_SCALE = 0.65; // tamaño de las cards de los costados (chiquitas)
-    let ticking = false;
+    const LIFT = 34;          // px que sube la card del medio
+    const SIDE_SCALE = 0.85;  // tamaño de las cards de los costados
+    const DURACION = 900;     // ms que dura el movimiento
+    const CADA = 3000;        // ms entre un movimiento y el siguiente
+    const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let animando = false;
 
-    function update() {
-      const containerRect = container.getBoundingClientRect();
-      const containerCenter = containerRect.left + containerRect.width / 2;
+    const cards = () => Array.from(container.querySelectorAll('.ns-mvv-card'));
 
-      cards.forEach(card => {
-        const cardRect = card.getBoundingClientRect();
-        const cardCenter = cardRect.left + cardRect.width / 2;
-        const distance = Math.abs(containerCenter - cardCenter);
-        // proximidad: 1 = centrada, 0 = a mitad de camino hacia afuera o más
-        const proximity = Math.max(0, 1 - distance / (cardRect.width * 0.9));
-
-        const lift = proximity * MAX_LIFT;
-        const scale = MIN_SCALE + proximity * (1 - MIN_SCALE);
-
-        card.style.transform = `translateY(${-lift}px) scale(${scale})`;
-        card.classList.toggle('is-centered', proximity > 0.75);
-      });
-      ticking = false;
+    // Estado final de cada card según su lugar: la del medio grande y
+    // levantada, las de los costados más chicas. (Siempre las mismas 3
+    // funciones de transform, así se pueden animar de un estado al otro.)
+    function transformDe(esCentro) {
+      return esCentro
+        ? `translateX(0px) translateY(${-LIFT}px) scale(1)`
+        : `translateX(0px) translateY(0px) scale(${SIDE_SCALE})`;
     }
 
-    container.addEventListener('scroll', () => {
-      if (!ticking) {
-        requestAnimationFrame(update);
-        ticking = true;
+    function pintar() {
+      const lista = cards();
+      const medio = Math.floor(lista.length / 2);
+      lista.forEach((card, i) => {
+        card.style.transform = transformDe(i === medio);
+        card.classList.toggle('is-centered', i === medio);
+      });
+    }
+
+    // dir = 1  → la primera card pasa al final (todo corre hacia la izquierda)
+    // dir = -1 → la última pasa al principio (todo corre hacia la derecha)
+    function rotar(dir) {
+      if (animando) return;
+      const lista = cards();
+      const xAntes = new Map(lista.map(c => [c, c.offsetLeft]));
+      const transAntes = new Map(lista.map(c => [c, c.style.transform]));
+      const salida = dir > 0 ? lista[0] : lista[lista.length - 1];
+
+      if (dir > 0) container.appendChild(salida);
+      else container.insertBefore(salida, container.firstChild);
+      pintar();
+
+      if (reducir) return;
+
+      animando = true;
+      const anims = cards().map(card => {
+        const dx = xAntes.get(card) - card.offsetLeft;
+        const desde = transAntes.get(card).replace('translateX(0px)', `translateX(${dx}px)`);
+        const hasta = card.style.transform;
+
+        if (card === salida) {
+          // La que cambia de punta: se desvanece donde estaba y reaparece
+          // en la otra punta (sin cruzar volando por encima de las demás).
+          return card.animate([
+            { transform: desde, opacity: 1, offset: 0 },
+            { transform: desde, opacity: 0, offset: 0.4 },
+            { transform: hasta, opacity: 0, offset: 0.6 },
+            { transform: hasta, opacity: 1, offset: 1 }
+          ], { duration: DURACION, easing: 'ease-in-out' });
+        }
+        return card.animate(
+          [{ transform: desde }, { transform: hasta }],
+          { duration: DURACION, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
+      });
+      Promise.all(anims.map(a => a.finished)).then(() => { animando = false; });
+    }
+
+    pintar();
+
+    // Click en una card de costado: pasa a ser la del medio.
+    container.addEventListener('click', e => {
+      const card = e.target.closest('.ns-mvv-card');
+      if (!card || card.classList.contains('is-centered')) return;
+      const lista = cards();
+      rotar(lista.indexOf(card) < Math.floor(lista.length / 2) ? -1 : 1);
+      reproducir();
+    });
+
+    // En el celu: deslizar el dedo a un lado u otro.
+    let x0 = null;
+    container.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; pausar(); }, { passive: true });
+    container.addEventListener('touchend', e => {
+      if (x0 !== null) {
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) rotar(dx < 0 ? 1 : -1);
       }
+      x0 = null;
+      setTimeout(reproducir, 3000);
     }, { passive: true });
 
-    // Al cargar, centra la card del medio (ej. "Nuestros Valores"), no la primera.
-    const middleCard = cards[Math.floor(cards.length / 2)];
-    if (middleCard) {
-      container.scrollLeft = middleCard.offsetLeft - (container.clientWidth - middleCard.offsetWidth) / 2;
+    // Rotan solas; se frenan con el mouse encima o el dedo apoyado.
+    let timer;
+    function reproducir() {
+      clearInterval(timer);
+      if (reducir) return;
+      timer = setInterval(() => rotar(1), CADA);
     }
-
-    window.addEventListener('resize', update);
-    update();
+    function pausar() { clearInterval(timer); }
+    container.addEventListener('mouseenter', pausar);
+    container.addEventListener('mouseleave', reproducir);
+    reproducir();
   });
 }
 
@@ -401,5 +464,165 @@ function initScrollProgress() {
     container.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     update();
+  });
+}
+/* ---------- Carruseles de fotos con flechas ----------
+   Genérico: cada [data-slider] tiene un [data-slider-track] (las fotos,
+   una al lado de otra, con scroll-snap) y botones [data-slider-prev] /
+   [data-slider-next]. Las flechas mueven una foto por vez y, al llegar
+   al final (o al principio), dan la vuelta. En el celu también se pasa
+   deslizando con el dedo. ---------- */
+function initSliders() {
+  document.querySelectorAll('[data-slider]').forEach(slider => {
+    const track = slider.querySelector('[data-slider-track]');
+    const prev = slider.querySelector('[data-slider-prev]');
+    const next = slider.querySelector('[data-slider-next]');
+    if (!track) return;
+
+    function mover(dir) {
+      const max = track.scrollWidth - track.clientWidth;
+      if (dir > 0 && track.scrollLeft >= max - 2) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      } else if (dir < 0 && track.scrollLeft <= 2) {
+        track.scrollTo({ left: max, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: dir * track.clientWidth, behavior: 'smooth' });
+      }
+    }
+
+    // Autoplay opcional: data-slider-autoplay="4000" (milisegundos).
+    const ms = parseInt(slider.dataset.sliderAutoplay, 10);
+    const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = null;
+    function detener() { clearInterval(timer); timer = null; }
+    function arrancar() {
+      if (!ms || reducir) return;
+      detener();
+      timer = setInterval(() => mover(1), ms);
+    }
+
+    prev?.addEventListener('click', () => { mover(-1); arrancar(); });
+    next?.addEventListener('click', () => { mover(1); arrancar(); });
+
+    if (ms && !reducir) {
+      slider.addEventListener('mouseenter', detener);
+      slider.addEventListener('mouseleave', arrancar);
+      slider.addEventListener('touchstart', detener, { passive: true });
+      slider.addEventListener('touchend', arrancar, { passive: true });
+      arrancar();
+    }
+  });
+}
+
+/* ---------- Visor de fotos (lightbox) ----------
+   Un contenedor con [data-lightbox] hace que al hacer click en cualquiera de
+   sus <img> (con src cargado) se abra la foto grande, en la misma pestaña,
+   con una cruz para cerrar y flechas para ir a la anterior / siguiente.
+   También: Esc cierra, ← → cambian de foto, click afuera cierra y en el
+   celu se desliza con el dedo. ---------- */
+function initLightbox() {
+  document.querySelectorAll('[data-lightbox]').forEach(grupo => {
+    const fotos = () => [...grupo.querySelectorAll('img')].filter(i => i.getAttribute('src'));
+    let actual = 0;
+    let visor = null;
+    let imgGrande = null;
+    let contador = null;
+    let foco = null;
+
+    function mostrar(i) {
+      const lista = fotos();
+      if (!lista.length) return;
+      actual = (i + lista.length) % lista.length;      // da la vuelta al llegar al final
+      imgGrande.src = lista[actual].currentSrc || lista[actual].src;
+      imgGrande.alt = lista[actual].alt;
+      contador.textContent = (actual + 1) + ' / ' + lista.length;
+    }
+
+    function teclas(e) {
+      if (e.key === 'Escape') cerrar();
+      else if (e.key === 'ArrowLeft') mostrar(actual - 1);
+      else if (e.key === 'ArrowRight') mostrar(actual + 1);
+    }
+
+    function cerrar() {
+      if (!visor) return;
+      document.removeEventListener('keydown', teclas);
+      visor.remove();
+      visor = null;
+      document.body.style.overflow = '';
+      foco?.focus();
+    }
+
+    function abrir(i) {
+      foco = document.activeElement;
+      visor = document.createElement('div');
+      visor.className = 'lightbox';
+      visor.setAttribute('role', 'dialog');
+      visor.setAttribute('aria-modal', 'true');
+      visor.setAttribute('aria-label', 'Visor de fotos');
+      visor.innerHTML =
+        '<button class="lightbox__close" aria-label="Cerrar">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>' +
+        '<button class="lightbox__arrow lightbox__arrow--prev" aria-label="Foto anterior">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>' +
+        '<img class="lightbox__img" alt="">' +
+        '<button class="lightbox__arrow lightbox__arrow--next" aria-label="Foto siguiente">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>' +
+        '<span class="lightbox__count"></span>';
+      document.body.appendChild(visor);
+      document.body.style.overflow = 'hidden';
+      imgGrande = visor.querySelector('.lightbox__img');
+      contador = visor.querySelector('.lightbox__count');
+
+      visor.querySelector('.lightbox__close').addEventListener('click', cerrar);
+      visor.querySelector('.lightbox__arrow--prev').addEventListener('click', e => { e.stopPropagation(); mostrar(actual - 1); });
+      visor.querySelector('.lightbox__arrow--next').addEventListener('click', e => { e.stopPropagation(); mostrar(actual + 1); });
+      // Click en el fondo oscuro (no en la foto ni en los botones) = cerrar.
+      visor.addEventListener('click', e => { if (e.target === visor) cerrar(); });
+
+      // Deslizar con el dedo.
+      let x0 = null;
+      visor.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+      visor.addEventListener('touchend', e => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 50) mostrar(actual + (dx < 0 ? 1 : -1));
+        x0 = null;
+      }, { passive: true });
+
+      document.addEventListener('keydown', teclas);
+      mostrar(i);
+      visor.querySelector('.lightbox__close').focus();
+    }
+
+    grupo.addEventListener('click', e => {
+      const img = e.target.closest('img');
+      if (!img || !img.getAttribute('src')) return;
+      abrir(fotos().indexOf(img));
+    });
+  });
+}
+
+/* ---------- Video con fondo borroso ----------
+   [data-video-stage] tiene un <video data-video-main> (el que se ve y tiene
+   controles) y un <video data-video-bg> (decorativo, borroso, sin sonido) que
+   se reproduce y pausa junto con el principal, para que los costados se
+   muevan igual que el video. ---------- */
+function initVideoBlur() {
+  document.querySelectorAll('[data-video-stage]').forEach(stage => {
+    const main = stage.querySelector('[data-video-main]');
+    const bg = stage.querySelector('[data-video-bg]');
+    if (!main || !bg) return;
+
+    const sync = () => {
+      if (Math.abs(bg.currentTime - main.currentTime) > 0.3) bg.currentTime = main.currentTime;
+    };
+
+    main.addEventListener(play, () => { sync(); bg.play().catch(() => {}); });
+    main.addEventListener(pause, () => bg.pause());
+    main.addEventListener(ended, () => bg.pause());
+    main.addEventListener(seeked, sync);
+    main.addEventListener(timeupdate, sync);
+    main.addEventListener(ratechange, () => { bg.playbackRate = main.playbackRate; });
   });
 }

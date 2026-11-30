@@ -179,6 +179,22 @@
 .ni-photo {
   margin: $space-4 0;
   .img-placeholder { aspect-ratio: 16/7; min-height: 200px; }
+
+  // Video real (ya no es un cartel "a subir"): ocupa todo el ancho y
+  // conserva su proporción horizontal, sin barras a los costados.
+  // Nunca más alto que la pantalla (menos el header fijo): si el video
+  // a todo el ancho resultara más alto, se achica para entrar completo
+  // y quedan franjas negras a los costados (object-fit: contain).
+  &--video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: calc(100vh - 7rem);
+    max-height: calc(100dvh - 7rem);
+    object-fit: contain;
+    border-radius: $radius-md;
+    background: #000;
+  }
 }
 
 .ni-tramite-row {

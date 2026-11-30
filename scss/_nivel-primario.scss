@@ -166,6 +166,111 @@
   .img-placeholder { aspect-ratio: 16/7; min-height: 200px; }
 }
 
+// --- Dos recuadros de fotos con flechas ---------------------------
+// Cada .np-slider es un carrusel: las fotos van una al lado de otra y
+// se pasan con las flechas (o deslizando con el dedo en el celu).
+.np-sliders {
+  display: grid;
+  gap: $space-3;
+  margin: $space-4 0;
+  @include bp(md) { grid-template-columns: 1fr 1fr; }
+}
+
+// Cada recuadro es una "card": arriba las fotos, abajo una frase.
+.np-slider {
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+  background: $color-white;
+}
+
+// Zona de las fotos. Las flechas se acomodan dentro de ella (no de toda
+// la card), así quedan al medio de la foto y no al medio de la foto + frase.
+// Recuadro de proporción 4:3: la foto lo llena por completo (se recorta
+// lo que sobra). Las dos tarjetas miden siempre lo mismo.
+.np-slider__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: $color-charcoal-soft;
+}
+
+.np-slider__track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.np-slider__slide {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+  overflow: hidden;
+  scroll-snap-align: start;
+
+  // La foto llena todo el recuadro (cover), recortando lo que sobra.
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // Foto vertical con lo importante abajo (el cartel "Nos vamos a la
+  // secu"): el recorte se corre hacia abajo para que no lo corte.
+  &--abajo img { object-position: 50% 95%; }
+
+  // El cartel "a subir" (hasta que haya foto), sin su borde punteado.
+  .img-placeholder {
+    position: relative;
+    height: 100%;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+  }
+}
+
+// La frase de abajo, como pie de una card.
+.np-slider__caption {
+  margin: 0;
+  padding: $space-3;
+  text-align: center;
+  font-family: $font-display;
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: $color-ink;
+  border-top: 3px solid $color-orange;
+}
+
+.np-slider__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: $color-orange;
+  color: $color-white;
+  display: grid;
+  place-items: center;
+  box-shadow: $shadow-pop;
+  z-index: 2;
+  transition: background $transition-fast, transform $transition-fast;
+
+  svg { width: 20px; height: 20px; }
+
+  &:hover { background: $color-orange-dark; transform: translateY(-50%) scale(1.08); }
+
+  &--prev { left: $space-2; }
+  &--next { right: $space-2; }
+}
+
 .np-gallery-cta {
   margin-bottom: $space-4;
   display: flex;

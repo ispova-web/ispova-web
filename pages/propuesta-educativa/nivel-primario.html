@@ -166,10 +166,49 @@
       </div>
 
       <div class="np-zone np-zone--paper reveal">
-        <div class="np-photo">
-          <div class="img-placeholder">Carrusel de imágenes del Primario (3:4) — a subir</div>
+        <!-- Dos tarjetas de fotos: arriba las fotos (con flechas para pasarlas) y
+             abajo una frase. Para cargar una foto, reemplazá el
+             <div class="img-placeholder">…</div> de cada slide por:
+             <img src="URL" alt="descripción">
+             Para sumar más fotos, copiá un <div class="np-slider__slide"> entero.
+             La frase de abajo es el <p class="np-slider__caption">. -->
+        <div class="np-sliders">
+          <div class="np-slider" data-slider>
+            <div class="np-slider__media">
+              <div class="np-slider__track" data-slider-track>
+                <div class="np-slider__slide"><img src="https://res.cloudinary.com/dhxbif0h1/image/upload/v1796045158/ispova/WhatsApp_Image_2026-11-25_at_10.06.12_1_stbkrk.jpg" alt="lectura1"></div>
+                <div class="np-slider__slide"><img src="https://res.cloudinary.com/dhxbif0h1/image/upload/v1796045159/ispova/WhatsApp_Image_2026-11-25_at_10.06.12_2_loimlc.jpg" alt="lectura2"></div>
+                <div class="np-slider__slide"><img src="https://res.cloudinary.com/dhxbif0h1/image/upload/v1796045159/ispova/WhatsApp_Image_2026-11-25_at_10.06.12_ljehd4.jpg" alt="lectura3"></div>
+                <div class="np-slider__slide"><img src="https://res.cloudinary.com/dhxbif0h1/image/upload/v1796045158/ispova/WhatsApp_Image_2026-11-25_at_10.06.11_k40xke.jpg" alt="lectura4"></div>
+              </div>
+              <button class="np-slider__arrow np-slider__arrow--prev" data-slider-prev aria-label="Imagen anterior">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button class="np-slider__arrow np-slider__arrow--next" data-slider-next aria-label="Imagen siguiente">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+            <p class="np-slider__caption">Disfrutando de nuestros proyectos en la sala de lectura ✨</p>
+          </div>
+
+          <div class="np-slider" data-slider>
+            <div class="np-slider__media">
+              <div class="np-slider__track" data-slider-track>
+                <div class="np-slider__slide"><img src="https://res.cloudinary.com/dhxbif0h1/image/upload/v1796045707/ispova/WhatsApp_Image_2026-11-27_at_08.01.18_1_swstsu.jpg" alt="sexto1"></div>
+                <div class="np-slider__slide"><img src="https://res.cloudinary.com/dhxbif0h1/image/upload/v1796045711/ispova/WhatsApp_Image_2026-11-27_at_08.01.18_knozqx.jpg" alt="sexto2"></div>
+                <div class="np-slider__slide np-slider__slide--abajo"><img src="https://res.cloudinary.com/dhxbif0h1/image/upload/v1796045713/ispova/WhatsApp_Image_2026-11-27_at_08.01.18_2_zwzfui.jpg" alt="sexto3"></div>
+                <div class="np-slider__slide"><img src="https://res.cloudinary.com/dhxbif0h1/image/upload/v1796045720/ispova/WhatsApp_Image_2026-11-27_at_08.01.19_eqzgn7.jpg" alt="sexto4"></div>
+              </div>
+              <button class="np-slider__arrow np-slider__arrow--prev" data-slider-prev aria-label="Imagen anterior">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button class="np-slider__arrow np-slider__arrow--next" data-slider-next aria-label="Imagen siguiente">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+            <p class="np-slider__caption">Hermosa y emotiva convivencia de 6to A y B 💖</p>
+          </div>
         </div>
-        <div class="np-gallery-cta"><a href="#" class="btn btn--outline">+ Ver Galería de Fotos</a></div>
       </div>
 
       <div class="np-zone np-zone--peach reveal">

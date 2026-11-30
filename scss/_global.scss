@@ -293,3 +293,74 @@ textarea:focus-visible {
   overflow-wrap: break-word;
   min-height: 160px;
 }
+
+// --- Visor de fotos (lightbox) ---------------------------------------
+// Se arma desde js/main.js (initLightbox) para los contenedores [data-lightbox].
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 13, 11, 0.92);
+  animation: lightbox-in 0.2s ease;
+}
+
+.lightbox__img {
+  max-width: min(92vw, 1200px);
+  max-height: 88vh;
+  max-height: 88dvh;
+  object-fit: contain;
+  border-radius: $radius-md;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox__close,
+.lightbox__arrow {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  cursor: pointer;
+  transition: background $transition-fast;
+
+  svg { width: 22px; height: 22px; }
+  &:hover { background: $color-orange; }
+}
+
+.lightbox__close { top: 16px; right: 16px; }
+
+.lightbox__arrow {
+  top: 50%;
+  transform: translateY(-50%);
+  &--prev { left: 16px; }
+  &--next { right: 16px; }
+}
+
+.lightbox__count {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+@keyframes lightbox-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox { animation: none; }
+}

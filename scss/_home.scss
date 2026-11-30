@@ -23,7 +23,7 @@
 
   &--title {
     background: $color-charcoal;
-    padding: $space-5 0 $space-4;
+    padding: $space-3 0 $space-2;
     border-bottom: 3px solid #050505;
     overflow: hidden;
 
@@ -184,8 +184,11 @@
   z-index: 1;
   border-bottom: 3px solid #050505;
 
-  @include bp(md) { aspect-ratio: 2.2/1; max-height: 55vh; }
-  @include bp(lg) { aspect-ratio: 2.6/1; max-height: 60vh; }
+  // 2.6/1 es la proporción de los collages del banner (2000×770). Sin
+  // tope de alto (max-height): con el tope, en pantallas de compu el
+  // banner quedaba más bajo que la imagen y se le cortaba arriba y abajo.
+  @include bp(md) { aspect-ratio: 2.6/1; max-height: none; }
+  @include bp(lg) { aspect-ratio: 2.6/1; max-height: none; }
 }
 
 .hero-carousel__track {
@@ -206,6 +209,30 @@
     position: absolute;
     inset: 0;
     background: linear-gradient(0deg, rgba(0, 0, 0, 0.55) 0%, transparent 55%);
+  }
+
+  // Foto del patio (horizontal 4:3): el banner es mucho más ancho que
+  // alto, así que "cover" recorta arriba y abajo. Por defecto mostraría
+  // el medio (la pared del edificio); con esto baja el recorte para que
+  // queden los chicos jugando.
+  &--patio img { object-position: 50% 88%; }
+
+  // Foto vertical (3:4): en un banner apaisado, "cover" dejaría una
+  // franja finita. Se muestra entera, centrada, sobre su propia imagen
+  // desenfocada de fondo para que no queden bandas vacías a los costados.
+  &--portrait {
+    background: $color-charcoal;
+    overflow: hidden;
+
+    img { object-fit: contain; position: relative; }
+
+    .hero-carousel__bg {
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      filter: blur(22px) brightness(0.65);
+      transform: scale(1.15);
+    }
   }
 }
 

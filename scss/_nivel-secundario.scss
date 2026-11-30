@@ -163,44 +163,48 @@
   justify-content: center;
 }
 
+// Carrusel que ROTA: siempre se ven las 3 cards (la del medio más grande);
+// cada tanto la de una punta pasa a la otra (lo hace initMvvCarousel en
+// main.js). Ya no es una barra que se desplaza.
 .ns-mvv-scroll {
+  --mvv-w: min(300px, 76vw); // ancho de cada card (en celu se asoman las de los costados)
+  @include bp(md) { --mvv-w: clamp(240px, 28vw, 350px); }
+
   display: flex;
   align-items: flex-start;
-  gap: $space-4;
-  overflow-x: auto;
-  overflow-y: visible;
-  // Colchón arriba para que la card centrada pueda "subir" sin recortarse,
-  // y padding lateral = mitad del ancho de la card, para que las cards de
-  // los costados queden cortadas a la mitad cuando la del medio está centrada.
-  padding: 50px max(#{$space-3}, calc(50% - 150px)) $space-3;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: max(#{$space-3}, calc(50% - 150px));
-  scrollbar-width: thin;
-  scrollbar-color: black white;
-
-  &::-webkit-scrollbar { height: 15px; }
-  &::-webkit-scrollbar-track {
-    background: $color-line;
-    border-radius: $radius-pill;
-    margin: 0 70px; // acorta visualmente el largo de la barra
-  }
-  &::-webkit-scrollbar-thumb { background: $color-orange; border-radius: $radius-pill; }
+  justify-content: center;
+  gap: $space-3;
+  overflow: hidden;
+  // Colchón arriba para que la card del medio pueda "subir" sin recortarse,
+  // y abajo para que no se corte su sombra.
+  padding: 70px 0 44px;
 }
 
 .ns-mvv-card {
-  flex: 0 0 300px;
-  scroll-snap-align: center;
-  transition: transform 0.25s $ease, box-shadow 0.25s $ease;
+  flex: 0 0 var(--mvv-w);
+  // El tamaño y la posición los pone el JS (grande en el medio, chicas a los
+  // costados); acá sólo se anima la sombra.
+  transition: box-shadow 0.25s $ease;
   will-change: transform;
-  transform: translateY(0) scale(0.65);
-  border-radius: 20px;
-  padding: 5px;
+  transform: translateY(0) scale(0.85);
+  border-radius: $radius-lg;
+  padding: $space-3;
   background-color: #ffffff;
+  // Sin borde: la card se destaca del fondo naranja por la sombra.
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+  cursor: pointer; // las de los costados se pueden tocar para traerlas al medio
 
-  .img-placeholder { aspect-ratio: 5/4; min-height: 190px; }
+  // La imagen, sin su borde punteado.
+  .img-placeholder {
+    aspect-ratio: 5/4;
+    min-height: 0;
+    border: none;
+    border-radius: $radius-md;
+  }
 
   &.is-centered {
-    box-shadow:  0 10px 34px rgba(5, 5, 5, 0.16);
+    cursor: default;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.32);
   }
 }
 
@@ -212,10 +216,10 @@
   gap: 0.5rem;
   margin-bottom: $space-2;
 
-  h3 { font-size: 29px; text-transform: uppercase; letter-spacing: 0.02em; }
+  h3 { font-size: clamp(20px, 2.3vw, 29px); text-align: center; text-transform: uppercase; letter-spacing: 0.02em; }
 
   img {
-    width: 91px;
+    width: clamp(64px, 7vw, 91px);
     border-radius: 50%;
     border: 1px solid black; padding: 6px;
     object-fit: contain; background: $color-white;
