@@ -70,6 +70,7 @@
             <li><a href="../institucion/himno.html" class="nav__dropdown-link">Himno</a></li>
             <li><a href="../institucion/centro-de-estudiantes.html" class="nav__dropdown-link">Centro de Estudiantes</a></li>
             <li><a href="../institucion/intertribus.html" class="nav__dropdown-link">Intertribus</a></li>
+            <li><a href="../institucion/espacios.html" class="nav__dropdown-link">Espacios</a></li>
           </ul>
         </li>
         <li class="nav__item"><a href="../inscripciones.html" class="nav__link">Inscripciones</a></li>
@@ -133,6 +134,27 @@
         </div>
       </div>
 
+      <!-- Novedades del nivel: cada cartel es un link. Para sumar otro, copiá un <a class="nn-card"> entero. -->
+      <div class="nn-zone reveal">
+        <h2 class="nn-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          Novedades
+        </h2>
+        <div class="nn-list">
+          <a href="../inscripciones.html#ciclo-2027" class="nn-card">
+            <span class="nn-card__icon">!</span>
+            <div class="nn-card__text">
+              <h3>Inscripciones abiertas</h3>
+              <p>Ciclo Lectivo 2027 — Nivel Inicial: salas de 4 y 5 años. Completá el formulario y asegurá tu vacante.</p>
+            </div>
+            <span class="nn-card__btn">
+              Inscribirme
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
       <div class="ni-zone ni-zone--peach reveal">
         <div class="ni-info-grid">
           <div class="ni-info-card">
@@ -175,13 +197,13 @@
       </div>
 
       <div class="ni-zone ni-zone--paper reveal">
-        <div class="ni-photo">
+        <!--<div class="ni-photo">
           <div class="img-placeholder">Carrusel de imágenes del Jardín (3:4) — a subir</div>
-        </div>
+        </div>-->
         <div class="ni-photo ni-photo--video">
           <video src="https://res.cloudinary.com/dhxbif0h1/video/upload/v1796044101/ispova/WhatsApp_Video_2026-11-30_at_10.04.40_cnqmvl.mp4" controls playsinline preload="metadata"></video>
         </div>
-
+      
         <div class="ni-cita">
 
           <div class="ni-cita__quote">
@@ -192,11 +214,12 @@
           </div>
 
           <div class="ni-cita__video">
-            <video
-              src="https://res.cloudinary.com/dhxbif0h1/video/upload/v1785869661/ispova/WhatsApp_Video_2026-08-04_at_15.53.00_fpylir.mp4"
-              poster="https://res.cloudinary.com/dhxbif0h1/image/upload/v1785869969/ispova/WhatsApp_Image_2026-08-04_at_15.59.10_gqxpna.jpg"
-              controls>
-            </video>
+            <!-- Dos <video> con el mismo archivo: el de atrás (borroso) rellena los costados;
+                 si cambiás el video, cambialo en los dos. -->
+            <div class="ni-cita__stage" data-video-stage>
+              <video class="ni-cita__bg" data-video-bg src="https://res.cloudinary.com/dhxbif0h1/video/upload/v1785869661/ispova/WhatsApp_Video_2026-08-04_at_15.53.00_fpylir.mp4#t=0.1" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+              <video class="ni-cita__main" data-video-main src="https://res.cloudinary.com/dhxbif0h1/video/upload/v1785869661/ispova/WhatsApp_Video_2026-08-04_at_15.53.00_fpylir.mp4" poster="https://res.cloudinary.com/dhxbif0h1/image/upload/v1785869969/ispova/WhatsApp_Image_2026-08-04_at_15.59.10_gqxpna.jpg" controls playsinline preload="metadata"></video>
+            </div>
 
             <a href="galeria-videos-jardin.html" class="ni-cita__btn">
               Ver más

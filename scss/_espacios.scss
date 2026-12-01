@@ -1,0 +1,207 @@
+// ===================================================
+// Espacios — pages/institucion/espacios.html (prefijo es-)
+// ===================================================
+
+.es-intro {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto $space-4;
+  color: $color-ink-soft;
+  font-size: 1.05rem;
+}
+
+// Botones para filtrar por tipo de espacio.
+.es-filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: $space-5;
+}
+
+.es-filter__btn {
+  background: $color-white;
+  border: 1.5px solid $color-line;
+  color: $color-ink-soft;
+  font-family: $font-display;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: $radius-pill;
+  transition: all $transition-fast;
+
+  &:hover { border-color: $color-orange; color: $color-orange-dark; }
+
+  &.is-active {
+    background: $color-orange;
+    border-color: $color-orange;
+    color: $color-white;
+  }
+}
+
+// Cada grupo (patios, aulas, etc.): título + frase + grilla de fotos.
+.es-group {
+  margin-bottom: $space-5;
+
+  &[hidden] { display: none; }
+}
+
+.es-group__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-3;
+  text-align: center;
+  font-size: clamp(22px, 3.4vw, 32px);
+  margin-bottom: 0.4rem;
+
+  &::before, &::after {
+    content: "";
+    flex: 1;
+    max-width: 120px;
+    height: 1px;
+    background: $color-orange;
+  }
+}
+
+.es-group__lead {
+  text-align: center;
+  color: $color-ink-soft;
+  margin: 0 auto $space-4;
+  max-width: 760px;
+}
+
+// 2 fotos por fila en celu, 3 en tablet y 4 en compu.
+.es-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-3;
+  @include bp(md) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: $space-4; }
+  @include bp(lg) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+// Grilla de carruseles (Patios y aire libre): 1 por fila en celu, 3 desde tablet.
+.es-grid--sliders {
+  grid-template-columns: minmax(0, 1fr);
+  @include bp(md) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @include bp(lg) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+
+  // 4 carruseles (Aulas especiales): 2 por fila en tablet, 4 en compu.
+  &.es-grid--four {
+    @include bp(md) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @include bp(lg) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+}
+
+// Una sola tarjeta (Pasillos y escaleras): centrada y más ancha.
+.es-grid--one {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 680px;
+  margin: 0 auto;
+  @include bp(md) { grid-template-columns: minmax(0, 1fr); }
+  @include bp(lg) { grid-template-columns: minmax(0, 1fr); }
+
+  .es-foto__img { aspect-ratio: 16 / 10; }
+}
+
+// Tarjeta: foto 4:3 arriba y el nombre del espacio abajo.
+.es-foto {
+  margin: 0;
+  background: $color-white;
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+  transition: transform $transition-fast, box-shadow $transition-fast;
+
+  &:hover { transform: translateY(-4px); box-shadow: $shadow-pop; }
+}
+
+.es-foto__img {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: $color-paper;
+  overflow: hidden;
+
+  // Cartel hasta que la foto tenga link (la foto lo tapa cuando se carga).
+  &::before {
+    content: "Foto — a subir";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $color-ink-soft;
+    border: 2px dashed $color-line;
+    border-radius: inherit;
+  }
+
+  img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  img[src=""] { visibility: hidden; }
+  img:not([src=""]) { cursor: zoom-in; }
+}
+
+.es-foto__name {
+  padding: 0.6rem 0.8rem;
+  text-align: center;
+  font-family: $font-display;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: $color-ink;
+  border-top: 3px solid $color-orange;
+}
+
+// --- Carrusel dentro de la tarjeta (las fotos se pasan con flechas) ---
+.es-slider__track {
+  position: relative;
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+
+  img {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
+  }
+}
+
+.es-slider__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: $color-orange;
+  color: $color-white;
+  box-shadow: $shadow-pop;
+  transition: background $transition-fast, transform $transition-fast;
+
+  svg { width: 20px; height: 20px; }
+
+  &:hover { background: $color-orange-dark; transform: translateY(-50%) scale(1.08); }
+
+  &--prev { left: $space-2; }
+  &--next { right: $space-2; }
+}

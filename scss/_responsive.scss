@@ -684,7 +684,7 @@
   }
 
   .insc-alert { padding: $space-2 $space-3; }
-  .insc-alert--hero {
+  .insc-alert--aviso {
     padding: $space-3 $space-3;
     svg { width: 30px; height: 30px; }
   }
@@ -700,7 +700,6 @@
     }
   }
 
-  .insc-exam-zone { padding: $space-3; }
 }
 
 // ===================================================
@@ -741,6 +740,18 @@
   .ni-cita__video video {
     max-width: 100%;
   }
+}
+
+// Novedades dentro de cada nivel (nn-): el cartel se acomoda en celu.
+@include below(768px) {
+  .nn-card {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    padding: $space-3;
+  }
+  .nn-card__text { flex-basis: 100%; }
+  .nn-card__btn { width: 100%; justify-content: center; }
 }
 
 // ===================================================

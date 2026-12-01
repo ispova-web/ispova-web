@@ -20,6 +20,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initSliders();
   initLightbox();
   initVideoBlur();
+  initAccordionAnchors();
+  initGroupFilter();
 });
 
 /* ---------- Navegación (mobile + dropdown) ---------- */
@@ -514,6 +516,51 @@ function initSliders() {
   });
 }
 
+/* ---------- Filtro por grupo ----------
+   Un contenedor con botones [data-filter="algo"] (y uno con data-filter="todos")
+   muestra sólo los bloques [data-group="algo"]; "todos" los muestra a todos.
+   Se usa en la página de Espacios. ---------- */
+function initGroupFilter() {
+  document.querySelectorAll('.es-filter').forEach(bar => {
+    const botones = [...bar.querySelectorAll('[data-filter]')];
+    const grupos = [...document.querySelectorAll('[data-group]')];
+    if (!botones.length || !grupos.length) return;
+
+    function activar(valor) {
+      botones.forEach(b => {
+        const on = b.dataset.filter === valor;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      grupos.forEach(g => { g.hidden = valor !== 'todos' && g.dataset.group !== valor; });
+    }
+
+    botones.forEach(b => b.addEventListener('click', () => activar(b.dataset.filter)));
+    // Si la URL trae #grupo (ej. espacios.html#patios), arranca filtrado en ese grupo.
+    const h = decodeURIComponent((location.hash || '').slice(1));
+    activar(botones.some(b => b.dataset.filter === h) ? h : 'todos');
+  });
+}
+
+/* ---------- Desplegables <details> con ancla ----------
+   Si la URL termina en #algo y ese elemento es un <details> (o está dentro de
+   uno), se abre solo y se baja hasta él. Sirve para los links desde otras
+   páginas, ej. inscripciones.html#mesa-examen. ---------- */
+function initAccordionAnchors() {
+  function abrirDesdeHash() {
+    if (!location.hash || location.hash.length < 2) return;
+    let destino = null;
+    try { destino = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return; }
+    const det = destino && destino.closest('details');
+    if (!det) return;
+    det.open = true;
+    // esperar un cuadro: al abrirse cambia el alto de la página
+    requestAnimationFrame(() => destino.scrollIntoView({ block: 'start' }));
+  }
+  abrirDesdeHash();
+  window.addEventListener('hashchange', abrirDesdeHash);
+}
+
 /* ---------- Visor de fotos (lightbox) ----------
    Un contenedor con [data-lightbox] hace que al hacer click en cualquiera de
    sus <img> (con src cargado) se abra la foto grande, en la misma pestaña,
@@ -618,11 +665,11 @@ function initVideoBlur() {
       if (Math.abs(bg.currentTime - main.currentTime) > 0.3) bg.currentTime = main.currentTime;
     };
 
-    main.addEventListener(play, () => { sync(); bg.play().catch(() => {}); });
-    main.addEventListener(pause, () => bg.pause());
-    main.addEventListener(ended, () => bg.pause());
-    main.addEventListener(seeked, sync);
-    main.addEventListener(timeupdate, sync);
-    main.addEventListener(ratechange, () => { bg.playbackRate = main.playbackRate; });
+    main.addEventListener('play', () => { sync(); bg.play().catch(() => {}); });
+    main.addEventListener('pause', () => bg.pause());
+    main.addEventListener('ended', () => bg.pause());
+    main.addEventListener('seeked', sync);
+    main.addEventListener('timeupdate', sync);
+    main.addEventListener('ratechange', () => { bg.playbackRate = main.playbackRate; });
   });
 }

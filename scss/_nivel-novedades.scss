@@ -1,0 +1,103 @@
+// ===================================================
+// Novedades dentro de cada nivel (nn-)
+// Se usa en nivel-inicial, nivel-primario, nivel-secundario y
+// modalidad-especial: carteles con las novedades del nivel (inscripción
+// al ciclo lectivo, mesas de examen, etc.). Misma onda que las de Inicio.
+// ===================================================
+
+// Franja de color a todo el ancho de la pantalla.
+.nn-zone {
+  background: #ff9412bd;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-bottom: $space-4;
+  padding: $space-4 max(#{$space-4}, calc((100vw - #{$max-width}) / 2 + #{$space-4})) $space-5;
+}
+
+.nn-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-3;
+  margin-bottom: $space-3;
+  color: black;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    transform-origin: top center;
+    animation: bell-ring 2s ease-in-out infinite; // la campanita se agita (keyframes en _home.scss)
+  }
+
+  &::before, &::after {
+    content: "";
+    flex: 1;
+    max-width: 140px;
+    height: 1px;
+    background: $color-white;
+  }
+}
+
+.nn-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.nn-card {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  background: $color-white;
+  border: 1px solid $color-orange;
+  border-radius: $radius-lg;
+  padding: $space-3 $space-4;
+  transition: transform $transition-fast, box-shadow $transition-fast;
+
+  &:hover { transform: translateY(-3px); box-shadow: $shadow-card; }
+}
+
+.nn-card__icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: $color-orange;
+  color: $color-white;
+  display: grid;
+  place-items: center;
+  font-family: $font-display;
+  font-weight: 700;
+  font-size: 31px;
+}
+
+.nn-card__text {
+  flex: 1;
+
+  h3 { font-size: 1.5rem; margin-bottom: 0.15rem; }
+  p { font-size: 0.92rem; color: $color-ink-soft; margin: 0; }
+}
+
+.nn-card__btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: $radius-pill;
+  background: $color-charcoal;
+  color: $color-white;
+  font-family: $font-display;
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  transition: background $transition-fast;
+
+  svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  .nn-card:hover & { background: $color-orange; }
+}

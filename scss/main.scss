@@ -17,11 +17,13 @@
 @import "nivel-primario";
 @import "nivel-secundario";
 @import "modalidad-especial";
+@import "nivel-novedades";
 @import "pagos";
 @import "becas";
 @import "contacto";
 @import "inscripciones";
 @import "centro-estudiantes";
 @import "intertribus";
+@import "espacios";
 // Siempre al final: sólo contiene @media (max-width) para celu/tablet.
 @import "responsive";

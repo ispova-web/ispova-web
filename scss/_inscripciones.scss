@@ -40,18 +40,13 @@ section > .container > .insc-title:first-child {
   strong { color: $color-charcoal; font-weight: 700; }
 }
 
-// El aviso principal (debajo de "Ciclo Lectivo 2027") ocupa todo el
-// ancho de la pantalla, con su propio color e ícono más grande.
-.insc-alert--hero {
+// El aviso principal (dentro de "Ciclo Lectivo 2027"): fondo naranja y
+// ícono más grande que el aviso común.
+.insc-alert--aviso {
   background: #ff9f2a;
   border: none;
-  border-radius: 0;
   align-items: center;
-  width: 100vw;
   max-width: none;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  padding: $space-4 max(#{$space-4}, calc((100vw - #{$max-width}) / 2 + #{$space-4}));
 
   svg { width: 36px; height: 36px; color: $color-charcoal; }
   p { color: $color-charcoal; }
@@ -148,38 +143,116 @@ section > .container > .insc-title:first-child {
   margin: 0 auto $space-5;
 }
 
-// --- Inscripción a Mesa de Examen — solo Nivel Secundario, un
-// trámite distinto al de inscripción al nivel: se lo separa en su
-// propia caja con sombra para que no se confundan. ---
-.insc-exam-zone {
-  scroll-margin-top: 110px; // que el header fijo no la tape al llegar desde el ancla de Inicio
-  background: $color-paper;
-  border: 2px solid $color-orange;
-  border-radius: $radius-lg;
-  box-shadow: $shadow-pop;
-  padding: $space-4;
-  max-width: 720px;
+// --- Temas desplegables (<details>) ----------------------------------
+// Cada tema (Ciclo lectivo, Mesa de examen) es un desplegable: la cabecera
+// siempre se ve y el contenido aparece al hacer click.
+.insc-acc-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  max-width: 980px;
   margin: 0 auto $space-5;
-  text-align: center;
-
-  @include bp(md) { padding: $space-5; }
-
-  .insc-title { margin-top: 0; }
-  .insc-alert { margin-bottom: $space-4; }
 }
 
-.insc-exam-badge {
-  display: inline-block;
-  background: $color-charcoal;
-  color: $color-orange;
+.insc-acc {
+  scroll-margin-top: 110px; // que el header fijo no la tape al llegar desde un ancla (ej. desde Inicio)
+  background: $color-paper;
+  border: 2px solid $color-orange-light;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &[open] {
+    border-color: $color-orange;
+    box-shadow: $shadow-pop;
+  }
+}
+
+.insc-acc__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  cursor: pointer;
+  list-style: none;
+  transition: background $transition-fast;
+
+  &::-webkit-details-marker { display: none; } // saca el triángulo por defecto de Safari
+  &:hover { background: $color-orange-pale; }
+  &:focus-visible { outline: 3px solid $color-orange; outline-offset: -3px; }
+
+  @include bp(md) { padding: $space-4 $space-5; }
+}
+
+.insc-acc__text { display: flex; flex-direction: column; gap: 0.25rem; }
+
+.insc-acc__title {
   font-family: $font-display;
   font-weight: 700;
-  font-size: 15px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0.35rem 0.9rem;
-  border-radius: $radius-pill;
-  margin-bottom: $space-3;
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.15;
+  color: $color-ink;
+}
+
+.insc-acc__sub {
+  font-size: 0.9rem;
+  color: $color-ink-soft;
+
+  strong { color: $color-orange-dark; font-weight: 700; }
+}
+
+.insc-acc__chev {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  border-radius: 50%;
+  background: $color-orange;
+  color: $color-white;
+  transition: transform 0.25s $ease;
+
+  .insc-acc[open] > .insc-acc__head & { transform: rotate(180deg); }
+}
+
+.insc-acc__body {
+  padding: $space-2 $space-3 $space-4;
+  border-top: 1px dashed $color-orange-light;
+  @include bp(md) { padding: $space-3 $space-5 $space-5; }
+
+  // Dentro del desplegable los títulos de sección son más chicos y el
+  // contenido va pegado a los bordes de la caja.
+  .insc-title { font-size: 24px; margin: $space-4 0 $space-3; }
+  .insc-levels { margin-top: $space-3; margin-bottom: $space-4; }
+  .insc-steps { margin-bottom: $space-2; }
+  .insc-alert { margin-bottom: $space-4; }
+
+  &--center { text-align: center; }
+}
+
+// Aviso con el período de inscripción (exámenes de diciembre).
+.insc-periodo {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  text-align: left;
+  max-width: 600px;
+  margin: $space-3 auto $space-4;
+  padding: $space-3 $space-4;
+  background: $color-white;
+  border: 1px solid $color-orange;
+  border-radius: $radius-md;
+
+  svg { width: 36px; height: 36px; color: $color-orange-dark; flex-shrink: 0; }
+
+  p {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: $color-charcoal;
+  }
+
+  strong { color: $color-orange-dark; font-weight: 700; }
 }
 
 .insc-exam-note {
