@@ -363,9 +363,12 @@
 // --- Formación laboral: dos etapas unidas por una flecha ---
 .me-etapas {
   display: grid;
+  // minmax(0, 1fr): sin esto la columna se estiraba al contenido más ancho
+  // y las tarjetas se salían de la pantalla en celu.
+  grid-template-columns: minmax(0, 1fr);
   gap: $space-3;
   margin-bottom: $space-4;
-  @include bp(md) { grid-template-columns: 1fr auto 1fr; align-items: stretch; }
+  @include bp(md) { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; }
 }
 
 .me-etapa {
@@ -388,7 +391,10 @@
     font-size: 0.95rem;
     color: $color-ink-soft;
 
-    span:last-child { font-weight: 700; color: $color-ink; white-space: nowrap; }
+    span:last-child { font-weight: 700; color: $color-ink; }
+    // El "nowrap" sólo para las horas (cuando hay 2 spans); el nombre del
+    // módulo, que es el único span del li, tiene que poder partirse en líneas.
+    span:last-child:not(:first-child) { white-space: nowrap; }
   }
 }
 

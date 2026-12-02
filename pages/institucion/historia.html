@@ -53,8 +53,8 @@
           <li><a href="historia.html" class="nav__dropdown-link">Historia</a></li>
           <li><a href="nombre.html" class="nav__dropdown-link">Nombre</a></li>
           <li><a href="himno.html" class="nav__dropdown-link">Himno</a></li>
-          <li><a href="centro-de-estudiantes.html" class="nav__dropdown-link">Centro de Estudiantes</a></li>
-          <li><a href="intertribus.html" class="nav__dropdown-link">Intertribus</a></li>
+          <!-- <li><a href="centro-de-estudiantes.html" class="nav__dropdown-link">Centro de Estudiantes</a></li> -->
+          <!-- <li><a href="intertribus.html" class="nav__dropdown-link">Intertribus</a></li> -->
           <li><a href="espacios.html" class="nav__dropdown-link">Espacios</a></li>
         </ul>
       </li>
@@ -87,10 +87,12 @@
 <section>
   <div class="container">
 
-    <div class="hist-timeline reveal">
+    <div class="hist-timeline reveal" id="histTimeline">
       <img  src="https://res.cloudinary.com/dhxbif0h1/image/upload/v1787702593/ispova/1_icd1is.png" alt="Línea de tiempo: 1929 nacimiento de la escuela primaria, 1967 comienza a funcionar ISPOVA, primeras promociones, 1975 donación del terreno">
       <img class="linea-der" src="https://res.cloudinary.com/dhxbif0h1/image/upload/v1787703571/ispova/Gr%C3%A1fico_de_L%C3%ADnea_de_Tiempo_Progreso_Profesional_Moderno_Multicolor_j1hn7h.png" alt="Línea de tiempo: traslado al edificio propio, 1995 ampliación, especialización, actualidad">
     </div>
+    <!-- Barra que muestra que la línea de tiempo se desliza hacia los costados -->
+    <div class="scroll-progress hist-timeline-bar" data-scroll-for="histTimeline" aria-hidden="true"><span class="scroll-progress__thumb"></span></div>
 
     <div class="hist-leer-mas">
       <button class="btn btn--ghost hist-leer-mas-btn" data-modal-target="historia-modal">+ Leer más</button>

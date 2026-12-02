@@ -238,6 +238,31 @@
   &:first-of-type { margin-top: $space-3; }
 }
 
+// Botones de abajo del carrusel (Misión · Valores · Visión). Se arman en
+// main.js (initMvvCarousel) y sólo se ven en celu, donde se ve una card por vez.
+.ns-mvv-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: -1.2rem 0 0.4rem;
+  @include bp(md) { display: none; }
+}
+
+.ns-mvv-nav__btn {
+  padding: 0.5rem 1.1rem;
+  border: 2px solid $color-charcoal;
+  border-radius: $radius-pill;
+  background: rgba(255, 255, 255, 0.55);
+  color: $color-charcoal;
+  font-family: $font-display;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: background $transition-fast, color $transition-fast;
+
+  &.is-active { background: $color-charcoal; color: $color-white; }
+}
+
 .ns-tramite-row {
   display: grid;
   gap: $space-4;

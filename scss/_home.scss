@@ -178,17 +178,11 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  aspect-ratio: 16/9;
-  max-height: 60vh;
+  aspect-ratio: 2.6/1; // proporción de los collages (2000×770): el banner se ve completo también en celu
   background: $color-charcoal-soft;
   z-index: 1;
   border-bottom: 3px solid #050505;
 
-  // 2.6/1 es la proporción de los collages del banner (2000×770). Sin
-  // tope de alto (max-height): con el tope, en pantallas de compu el
-  // banner quedaba más bajo que la imagen y se le cortaba arriba y abajo.
-  @include bp(md) { aspect-ratio: 2.6/1; max-height: none; }
-  @include bp(lg) { aspect-ratio: 2.6/1; max-height: none; }
 }
 
 .hero-carousel__track {

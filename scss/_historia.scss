@@ -23,28 +23,35 @@
   }
 }
 
-// --- Línea de tiempo: dos imágenes armadas, una corrida hacia
-// arriba para que el punteado de ambas quede a la misma altura. ---
+// --- Línea de tiempo: dos imágenes armadas una al lado de otra; se desliza
+// hacia los costados (abajo hay una barra que lo indica). Las dos se achican
+// con el MISMO factor (--s), así el punteado de la primera sigue coincidiendo
+// con el de la segunda en celu y en compu. ---
 .hist-timeline {
+  --s: 0.7; // tamaño en celu (1 = tamaño original de las imágenes)
+  @include bp(md) { --s: 1; }
+
   display: flex;
   align-items: flex-end;
   overflow-x: auto;
   margin-top: -45px;
-  margin-bottom: 28px;
+  margin-bottom: 8px;
   padding-bottom: $space-2; // deja lugar por si aparece scrollbar
+
+  img {
+    flex-shrink: 0;
+    max-width: none; // sin esto cada imagen se achicaba al ancho de la pantalla
+    width: auto;
+    height: calc(417px * var(--s)); // alto original de la primera imagen (940×417)
+  }
 }
 
-.hist-timeline__img {
-  height: 240px;
-  width: auto;
-  max-width: none;
-  flex-shrink: 0;
-
-  @include bp(md) { height: 300px; }
-}
-
-.hist-timeline__img--2 {
-  margin-bottom: 38px; // sube esta mitad para que el punteado coincida con la anterior
+// La barra de abajo se ve siempre (también en compu: la línea de tiempo
+// es más ancha que la pantalla).
+.hist-timeline-bar {
+  display: block;
+  max-width: min(82vw, 340px);
+  margin: 0 auto 28px;
 }
 
 .hist-leer-mas {
@@ -308,8 +315,9 @@
 // termina moviendo a la otra imagen también. position:relative con
 // top no participa del cálculo de layout, así que sólo mueve a esta,
 // sin superponerla ni cortar nada.
-.linea-der {
+.hist-timeline .linea-der {
   position: relative;
-      bottom: 33px;
-    right: 4px;
+  height: calc(366px * var(--s)); // alto original de la segunda imagen (804×366)
+  bottom: calc(33px * var(--s));
+  right: calc(4px * var(--s));
 }

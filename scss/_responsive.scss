@@ -262,7 +262,11 @@
     }
   }
 
-  .hero-carousel { aspect-ratio: 4/3; }
+  // El banner ahora es apaisado también en celu (2.6:1): el epígrafe y los
+  // puntitos se achican para no tapar la imagen.
+  .hero-carousel__caption { font-size: 0.8rem; left: $space-2; right: 3.2rem; bottom: 0.4rem; }
+  .hero-carousel__dots { bottom: 0.4rem; right: $space-2; gap: 4px; }
+  .hero-carousel__dot { width: 6px; height: 6px; }
 
   .hero__band--title { padding: $space-4 0 $space-3; }
   .hero__band--datos { padding: $space-3 0 $space-4; }
@@ -729,12 +733,21 @@
 // propio) para que quede bien pegado a los bordes; la cita en sí y el
 // texto de la izquierda no se tocan.
 @include below(768px) {
+  // Videos más grandes en celu: la zona del video (y de la cita) tenía
+  // mucho margen a los costados; se lo achica para que el video use casi
+  // todo el ancho de la pantalla.
+  .ni-zone--paper:has(> .ni-photo--video) {
+    padding-left: $space-1;
+    padding-right: $space-1;
+  }
+  .ni-cita { padding: 24px 12px; }
+
   .ni-cita__video {
     align-self: stretch;
-    margin-left: -24px;
-    margin-right: -24px;
-    padding-left: 8px;
-    padding-right: 8px;
+    margin-left: -12px;
+    margin-right: -12px;
+    padding-left: 0;
+    padding-right: 0;
   }
 
   .ni-cita__video video {
@@ -752,6 +765,12 @@
   }
   .nn-card__text { flex-basis: 100%; }
   .nn-card__btn { width: 100%; justify-content: center; }
+}
+
+// Nivel Secundario: el texto de "Nuestra Historia" y "Nuestra Propuesta"
+// era más grande que en los otros niveles (18px vs 0.88rem). En celu queda igual.
+@include below(768px) {
+  .ns-info-card p { font-size: 0.88rem; }
 }
 
 // ===================================================

@@ -55,16 +55,20 @@
     <lastmod>2026-09-21</lastmod>
     <priority>0.7</priority>
   </url>
+  <!-- OCULTA por ahora (para volver a mostrarla, sacá este comentario)
   <url>
     <loc>https://ispova-web.github.io/ispova-web/pages/institucion/centro-de-estudiantes.html</loc>
     <lastmod>2026-09-21</lastmod>
     <priority>0.7</priority>
   </url>
+  -->
+  <!-- OCULTA por ahora (para volver a mostrarla, sacá este comentario)
   <url>
     <loc>https://ispova-web.github.io/ispova-web/pages/institucion/intertribus.html</loc>
     <lastmod>2026-09-21</lastmod>
     <priority>0.7</priority>
   </url>
+  -->
   <url>
     <loc>https://ispova-web.github.io/ispova-web/pages/institucion/espacios.html</loc>
     <lastmod>2026-12-01</lastmod>

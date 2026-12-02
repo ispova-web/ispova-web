@@ -887,23 +887,10 @@ textarea:focus-visible {
   position: relative;
   width: 100%;
   overflow: hidden;
-  aspect-ratio: 16/9;
-  max-height: 60vh;
+  aspect-ratio: 2.6/1;
   background: #34302C;
   z-index: 1;
   border-bottom: 3px solid #050505;
-}
-@media (min-width: 800px) {
-  .hero-carousel {
-    aspect-ratio: 2.6/1;
-    max-height: none;
-  }
-}
-@media (min-width: 1100px) {
-  .hero-carousel {
-    aspect-ratio: 2.6/1;
-    max-height: none;
-  }
 }
 
 .hero-carousel__track {
@@ -1530,28 +1517,32 @@ textarea:focus-visible {
 }
 
 .hist-timeline {
+  --s: 0.7;
+}
+@media (min-width: 800px) {
+  .hist-timeline {
+    --s: 1;
+  }
+}
+.hist-timeline {
   display: flex;
   align-items: flex-end;
   overflow-x: auto;
   margin-top: -45px;
-  margin-bottom: 28px;
+  margin-bottom: 8px;
   padding-bottom: 0.8rem;
 }
-
-.hist-timeline__img {
-  height: 240px;
-  width: auto;
-  max-width: none;
+.hist-timeline img {
   flex-shrink: 0;
-}
-@media (min-width: 800px) {
-  .hist-timeline__img {
-    height: 300px;
-  }
+  max-width: none;
+  width: auto;
+  height: calc(417px * var(--s));
 }
 
-.hist-timeline__img--2 {
-  margin-bottom: 38px;
+.hist-timeline-bar {
+  display: block;
+  max-width: min(82vw, 340px);
+  margin: 0 auto 28px;
 }
 
 .hist-leer-mas {
@@ -1824,10 +1815,11 @@ textarea:focus-visible {
   margin-bottom: 0.9rem;
 }
 
-.linea-der {
+.hist-timeline .linea-der {
   position: relative;
-  bottom: 33px;
-  right: 4px;
+  height: calc(366px * var(--s));
+  bottom: calc(33px * var(--s));
+  right: calc(4px * var(--s));
 }
 
 .nombre-hero-title {
@@ -3517,6 +3509,35 @@ textarea:focus-visible {
   margin-top: 1.2rem;
 }
 
+.ns-mvv-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: -1.2rem 0 0.4rem;
+}
+@media (min-width: 800px) {
+  .ns-mvv-nav {
+    display: none;
+  }
+}
+
+.ns-mvv-nav__btn {
+  padding: 0.5rem 1.1rem;
+  border: 2px solid #211D1A;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  color: #211D1A;
+  font-family: "Baloo 2", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: background 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ns-mvv-nav__btn.is-active {
+  background: #211D1A;
+  color: #FFFFFF;
+}
+
 .ns-tramite-row {
   display: grid;
   gap: 1.8rem;
@@ -4019,12 +4040,13 @@ textarea:focus-visible {
 
 .me-etapas {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.2rem;
   margin-bottom: 1.8rem;
 }
 @media (min-width: 800px) {
   .me-etapas {
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: stretch;
   }
 }
@@ -4057,6 +4079,8 @@ textarea:focus-visible {
 .me-etapa li span:last-child {
   font-weight: 700;
   color: #2A211A;
+}
+.me-etapa li span:last-child:not(:first-child) {
   white-space: nowrap;
 }
 
@@ -6343,8 +6367,20 @@ section > .container > .insc-title:first-child {
     text-align: center;
     justify-content: center;
   }
-  .hero-carousel {
-    aspect-ratio: 4/3;
+  .hero-carousel__caption {
+    font-size: 0.8rem;
+    left: 0.8rem;
+    right: 3.2rem;
+    bottom: 0.4rem;
+  }
+  .hero-carousel__dots {
+    bottom: 0.4rem;
+    right: 0.8rem;
+    gap: 4px;
+  }
+  .hero-carousel__dot {
+    width: 6px;
+    height: 6px;
   }
   .hero__band--title {
     padding: 1.8rem 0 1.2rem;
@@ -7221,12 +7257,19 @@ section > .container > .insc-title:first-child {
   }
 }
 @media (max-width: 768px) {
+  .ni-zone--paper:has(> .ni-photo--video) {
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
+  }
+  .ni-cita {
+    padding: 24px 12px;
+  }
   .ni-cita__video {
     align-self: stretch;
-    margin-left: -24px;
-    margin-right: -24px;
-    padding-left: 8px;
-    padding-right: 8px;
+    margin-left: -12px;
+    margin-right: -12px;
+    padding-left: 0;
+    padding-right: 0;
   }
   .ni-cita__video video {
     max-width: 100%;
@@ -7245,6 +7288,11 @@ section > .container > .insc-title:first-child {
   .nn-card__btn {
     width: 100%;
     justify-content: center;
+  }
+}
+@media (max-width: 768px) {
+  .ns-info-card p {
+    font-size: 0.88rem;
   }
 }
 @media (max-width: 380px) {

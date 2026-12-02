@@ -279,6 +279,7 @@ function initMvvCarousel() {
     const CADA = 3000;        // ms entre un movimiento y el siguiente
     const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let animando = false;
+    let botones = []; // botones de abajo (Misión · Valores · Visión)
 
     const cards = () => Array.from(container.querySelectorAll('.ns-mvv-card'));
 
@@ -298,6 +299,8 @@ function initMvvCarousel() {
         card.style.transform = transformDe(i === medio);
         card.classList.toggle('is-centered', i === medio);
       });
+      // El botón de la card que quedó en el medio se marca como activo.
+      botones.forEach(b => b.classList.toggle('is-active', b.dataset.mvv === lista[medio].dataset.mvv));
     }
 
     // dir = 1  → la primera card pasa al final (todo corre hacia la izquierda)
@@ -338,6 +341,33 @@ function initMvvCarousel() {
       });
       Promise.all(anims.map(a => a.finished)).then(() => { animando = false; });
     }
+
+    // Botones de abajo (sólo se ven en celu, donde se ve una card por vez):
+    // dejan claro que son 3 cards y llevan directo a cada una.
+    const nav = document.createElement('div');
+    nav.className = 'ns-mvv-nav';
+    nav.setAttribute('role', 'group');
+    nav.setAttribute('aria-label', 'Misión, valores y visión');
+    botones = cards().map((card, i) => {
+      card.dataset.mvv = i;
+      const t = card.querySelector('h3');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ns-mvv-nav__btn';
+      b.dataset.mvv = i;
+      b.textContent = (t ? t.textContent : 'Card ' + (i + 1)).trim().replace(/^Nuestr[oa]s?\s+/i, '');
+      b.addEventListener('click', () => {
+        const lista = cards();
+        const medio = Math.floor(lista.length / 2);
+        const pos = lista.findIndex(c => c.dataset.mvv === String(i));
+        if (pos === medio) return;
+        rotar(pos < medio ? -1 : 1);
+        reproducir();
+      });
+      nav.appendChild(b);
+      return b;
+    });
+    container.insertAdjacentElement('afterend', nav);
 
     pintar();
 
@@ -465,6 +495,9 @@ function initScrollProgress() {
 
     container.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
+    // Si adentro hay imágenes, el ancho total recién se conoce cuando cargan.
+    container.querySelectorAll('img').forEach(img => img.addEventListener('load', update));
+    window.addEventListener('load', update);
     update();
   });
 }
