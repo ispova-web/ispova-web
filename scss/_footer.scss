@@ -65,12 +65,20 @@
   }
 }
 
+// Los contactos van en una tarjeta gris más clara que el fondo, con las filas
+// alineadas a la izquierda y separadas por una línea (igual que en celu).
 .footer__info {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.55rem;
-  text-align: center;
+  align-items: stretch;
+  gap: 0;
+  max-width: 360px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: $radius-md;
+  overflow: hidden;
+  text-align: left;
   font-size: 0.92rem;
 }
 
@@ -78,10 +86,15 @@
 .footer__info span {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: flex-start;
+  gap: 0.6rem;
+  padding: 0.8rem $space-3;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   color: #D8D3CC;
   transition: color $transition-fast;
 }
+
+.footer__info > *:last-child { border-bottom: none; }
 
 .footer__info a:hover {
   color: $color-orange;
