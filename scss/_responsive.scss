@@ -264,6 +264,9 @@
 
   // El banner ahora es apaisado también en celu (2.6:1): el epígrafe y los
   // puntitos se achican para no tapar la imagen.
+  // Un poco más alto que la proporción original (2.6:1): el ancho sigue siendo
+  // todo el de la pantalla y se recorta apenas un poco de los costados.
+  .hero-carousel { aspect-ratio: 2 / 1; }
   .hero-carousel__caption { font-size: 0.8rem; left: $space-2; right: 3.2rem; bottom: 0.4rem; }
   .hero-carousel__dots { bottom: 0.4rem; right: $space-2; gap: 4px; }
   .hero-carousel__dot { width: 6px; height: 6px; }
@@ -447,6 +450,33 @@
     }
 
     .#{$p}-tramite__label { font-size: 13px; padding: 0.35rem 0.5rem; }
+  }
+}
+
+// Nivel Inicial, celu: el trámite del Email queda solo en la última fila, así que
+// ocupa las 2 columnas, centrado, y su cartel es más ancho para que el mail se lea
+// entero en una sola línea.
+@include below(799px) {
+  .ni-tramite-row > .ni-tramite:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 340px;
+  }
+  .ni-tramite-row > .ni-tramite:last-child .ni-tramite__label a {
+    word-break: normal;
+    white-space: nowrap;
+  }
+}
+
+// Modalidad Especial, celu: el carrusel de fotos del final se ve más grande
+// (más ancho, casi todo el ancho de la zona, y cuadrado en vez de apaisado).
+@include below(768px) {
+  .me-slider {
+    width: calc(100% + 32px);
+    margin-left: -16px;
+    margin-right: -16px;
+    aspect-ratio: 1 / 1;
   }
 }
 
@@ -733,21 +763,20 @@
 // propio) para que quede bien pegado a los bordes; la cita en sí y el
 // texto de la izquierda no se tocan.
 @include below(768px) {
-  // Videos más grandes en celu: la zona del video (y de la cita) tenía
-  // mucho margen a los costados; se lo achica para que el video use casi
-  // todo el ancho de la pantalla.
-  .ni-zone--paper:has(> .ni-photo--video) {
-    padding-left: $space-1;
-    padding-right: $space-1;
+  // Video de arriba (el que está solo, fuera de la tarjeta de la frase): un toque
+  // más grande, ocupando más ancho que el resto del contenido. La tarjeta blanca de
+  // abajo (frase + video) queda como estaba.
+  .ni-photo--video {
+    margin-left: -10px;
+    margin-right: -10px;
   }
-  .ni-cita { padding: 24px 12px; }
 
   .ni-cita__video {
     align-self: stretch;
-    margin-left: -12px;
-    margin-right: -12px;
-    padding-left: 0;
-    padding-right: 0;
+    margin-left: -24px;
+    margin-right: -24px;
+    padding-left: 8px;
+    padding-right: 8px;
   }
 
   .ni-cita__video video {

@@ -6367,6 +6367,9 @@ section > .container > .insc-title:first-child {
     text-align: center;
     justify-content: center;
   }
+  .hero-carousel {
+    aspect-ratio: 2/1;
+  }
   .hero-carousel__caption {
     font-size: 0.8rem;
     left: 0.8rem;
@@ -6928,6 +6931,26 @@ section > .container > .insc-title:first-child {
   }
 }
 @media (max-width: 799px) {
+  .ni-tramite-row > .ni-tramite:last-child {
+    grid-column: 1/-1;
+    justify-self: center;
+    width: 100%;
+    max-width: 340px;
+  }
+  .ni-tramite-row > .ni-tramite:last-child .ni-tramite__label a {
+    word-break: normal;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 768px) {
+  .me-slider {
+    width: calc(100% + 32px);
+    margin-left: -16px;
+    margin-right: -16px;
+    aspect-ratio: 1/1;
+  }
+}
+@media (max-width: 799px) {
   .fraseEquipoDirectivo {
     width: 100%;
     margin-top: -14vw;
@@ -7257,19 +7280,16 @@ section > .container > .insc-title:first-child {
   }
 }
 @media (max-width: 768px) {
-  .ni-zone--paper:has(> .ni-photo--video) {
-    padding-left: 0.4rem;
-    padding-right: 0.4rem;
-  }
-  .ni-cita {
-    padding: 24px 12px;
+  .ni-photo--video {
+    margin-left: -10px;
+    margin-right: -10px;
   }
   .ni-cita__video {
     align-self: stretch;
-    margin-left: -12px;
-    margin-right: -12px;
-    padding-left: 0;
-    padding-right: 0;
+    margin-left: -24px;
+    margin-right: -24px;
+    padding-left: 8px;
+    padding-right: 8px;
   }
   .ni-cita__video video {
     max-width: 100%;
