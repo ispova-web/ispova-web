@@ -1544,6 +1544,10 @@ textarea:focus-visible {
   margin-top: -45px;
   margin-bottom: 8px;
   padding-bottom: 0.8rem;
+  scrollbar-width: none;
+}
+.hist-timeline::-webkit-scrollbar {
+  display: none;
 }
 .hist-timeline img {
   flex-shrink: 0;
@@ -1554,6 +1558,9 @@ textarea:focus-visible {
 
 .hist-timeline-bar {
   display: block;
+  height: 12px;
+  cursor: pointer;
+  touch-action: none;
   max-width: min(82vw, 340px);
   margin: 0 auto 28px;
 }
@@ -2581,9 +2588,14 @@ textarea:focus-visible {
 }
 
 .gvj {
-  max-width: 1200px;
-  margin: 4rem auto;
-  padding: 0 1.8rem;
+  max-width: 1270px;
+  margin: 0 auto;
+  padding: 2.6rem 68px 4rem;
+}
+@media (max-width: 600px) {
+  .gvj {
+    padding: 1.8rem 1.8rem 2.6rem;
+  }
 }
 
 .gvj-back {
@@ -2605,21 +2617,12 @@ textarea:focus-visible {
   color: #C85E02;
 }
 
-.gvj-intro {
-  text-align: center;
-  max-width: 700px;
-  margin: 0 auto 4rem;
-}
-.gvj-intro h1 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 2.6rem;
-  color: #2A211A;
-  margin-bottom: 0.8rem;
-}
-.gvj-intro p {
+.gvj-hero__sub {
+  max-width: 640px;
+  margin: 1.2rem auto 0;
   font-size: 1.05rem;
   line-height: 1.7;
-  color: #6B6058;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .gvj-group {
@@ -2659,6 +2662,7 @@ textarea:focus-visible {
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 6px 18px rgba(33, 29, 26, 0.1);
+  border-bottom: 4px solid #ED8B2F;
   display: flex;
   flex-direction: column;
 }
@@ -2720,10 +2724,10 @@ textarea:focus-visible {
   stroke: #FFFFFF;
 }
 .gvj-arrow--prev {
-  left: -21px;
+  left: -56px;
 }
 .gvj-arrow--next {
-  right: -21px;
+  right: -56px;
 }
 
 @media (max-width: 900px) {
@@ -2732,8 +2736,8 @@ textarea:focus-visible {
   }
 }
 @media (max-width: 600px) {
-  .gvj-intro h1 {
-    font-size: 1.7rem;
+  .gvj-hero__sub {
+    font-size: 0.95rem;
   }
   .gvj-card {
     flex: 0 0 100%;
@@ -5325,7 +5329,7 @@ section > .container > .insc-title:first-child {
 }
 
 .insc-acc {
-  scroll-margin-top: 110px;
+  scroll-margin-top: 126px;
   background: #FFFDF8;
   border: 2px solid #FCE3CB;
   border-radius: 26px;

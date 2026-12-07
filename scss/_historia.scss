@@ -36,7 +36,10 @@
   overflow-x: auto;
   margin-top: -45px;
   margin-bottom: 8px;
-  padding-bottom: $space-2; // deja lugar por si aparece scrollbar
+  padding-bottom: $space-2;
+  // Sin la barra del navegador: queda una sola, la naranja de abajo.
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
 
   img {
     flex-shrink: 0;
@@ -50,6 +53,9 @@
 // es más ancha que la pantalla).
 .hist-timeline-bar {
   display: block;
+  height: 12px;           // un poco más gruesa, para poder agarrarla con el mouse
+  cursor: pointer;
+  touch-action: none;
   max-width: min(82vw, 340px);
   margin: 0 auto 28px;
 }

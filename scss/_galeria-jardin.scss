@@ -9,9 +9,11 @@
 $gvj-accent: #ED8B2F; // mismo naranja que ya usa .ni-cita
 
 .gvj {
-  max-width: 1200px;
-  margin: $space-6 auto;
-  padding: 0 $space-4;
+  max-width: 1270px;
+  margin: 0 auto;
+  padding: $space-5 68px $space-6; // lugar a los costados para las flechas
+
+  @media (max-width: 600px) { padding: $space-4 $space-4 $space-5; } // en celu las flechas van encima del video
 }
 
 .gvj-back {
@@ -29,23 +31,14 @@ $gvj-accent: #ED8B2F; // mismo naranja que ya usa .ni-cita
   &:hover { color: $color-orange-dark; }
 }
 
-.gvj-intro {
-  text-align: center;
-  max-width: 700px;
-  margin: 0 auto $space-6;
-
-  h1 {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 2.6rem;
-    color: $color-ink;
-    margin-bottom: $space-2;
-  }
-
-  p {
-    font-size: 1.05rem;
-    line-height: 1.7;
-    color: $color-ink-soft;
-  }
+// Encabezado oscuro (.page-hero, el mismo de las otras páginas): acá además
+// lleva una bajada debajo del título.
+.gvj-hero__sub {
+  max-width: 640px;
+  margin: $space-3 auto 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .gvj-group {
@@ -85,6 +78,7 @@ $gvj-accent: #ED8B2F; // mismo naranja que ya usa .ni-cita
   border-radius: $radius-sm;
   overflow: hidden;
   box-shadow: $shadow-card;
+  border-bottom: 4px solid $gvj-accent;
   display: flex;
   flex-direction: column;
 
@@ -147,8 +141,10 @@ $gvj-accent: #ED8B2F; // mismo naranja que ya usa .ni-cita
 
   svg { width: 20px; height: 20px; stroke: $color-white; }
 
-  &--prev { left: -21px; }
-  &--next { right: -21px; }
+  // Separadas de los videos, por fuera del carrusel (el espacio lo da el
+  // padding de .gvj).
+  &--prev { left: -56px; }
+  &--next { right: -56px; }
 }
 
 @media (max-width: 900px) {
@@ -156,7 +152,7 @@ $gvj-accent: #ED8B2F; // mismo naranja que ya usa .ni-cita
 }
 
 @media (max-width: 600px) {
-  .gvj-intro h1 { font-size: 1.7rem; }
+  .gvj-hero__sub { font-size: 0.95rem; }
   .gvj-card { flex: 0 0 100%; }
   .gvj-arrow--prev { left: 4px; }
   .gvj-arrow--next { right: 4px; }

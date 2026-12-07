@@ -155,7 +155,7 @@ section > .container > .insc-title:first-child {
 }
 
 .insc-acc {
-  scroll-margin-top: 110px; // que el header fijo no la tape al llegar desde un ancla (ej. desde Inicio)
+  scroll-margin-top: 126px; // que el header fijo no la tape al llegar desde un ancla (ej. desde Inicio)
   background: $color-paper;
   border: 2px solid $color-orange-light;
   border-radius: $radius-lg;

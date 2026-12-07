@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initVideoBlur();
   initAccordionAnchors();
   initGroupFilter();
+  initVideoAutoPause();
 });
 
 /* ---------- Navegación (mobile + dropdown) ---------- */
@@ -499,6 +500,20 @@ function initScrollProgress() {
     container.querySelectorAll('img').forEach(img => img.addEventListener('load', update));
     window.addEventListener('load', update);
     update();
+
+    // La barra también sirve para moverse: click o arrastrando con el mouse.
+    let arrastrando = false;
+    function irA(e) {
+      const r = bar.getBoundingClientRect();
+      const libre = r.width - thumb.offsetWidth;
+      if (libre <= 0) return;
+      const p = Math.min(1, Math.max(0, (e.clientX - r.left - thumb.offsetWidth / 2) / libre));
+      container.scrollLeft = p * (container.scrollWidth - container.clientWidth);
+    }
+    bar.addEventListener('pointerdown', e => { arrastrando = true; bar.setPointerCapture(e.pointerId); irA(e); });
+    bar.addEventListener('pointermove', e => { if (arrastrando) irA(e); });
+    bar.addEventListener('pointerup', () => { arrastrando = false; });
+    bar.addEventListener('pointercancel', () => { arrastrando = false; });
   });
 }
 /* ---------- Carruseles de fotos con flechas ----------
@@ -549,6 +564,29 @@ function initSliders() {
   });
 }
 
+/* ---------- Videos que se pausan al salir de la pantalla ----------
+   Si un video se está reproduciendo y deja de verse (porque se bajó o subió
+   la página, o porque se corrió el carrusel), se pausa solo. No se pausa si
+   está en pantalla completa o en imagen flotante (picture-in-picture).
+   Los videos decorativos de fondo (data-video-bg) no se tocan: siguen al
+   video principal. ---------- */
+function initVideoAutoPause() {
+  if (!('IntersectionObserver' in window)) return;
+  const videos = [...document.querySelectorAll('video:not([data-video-bg])')];
+  if (!videos.length) return;
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(({ target, intersectionRatio }) => {
+      if (intersectionRatio >= 0.25 || target.paused) return;
+      const agrandado = document.fullscreenElement || document.webkitFullscreenElement ||
+        target.webkitDisplayingFullscreen || document.pictureInPictureElement === target;
+      if (!agrandado) target.pause();
+    });
+  }, { threshold: [0, 0.25] });
+
+  videos.forEach(v => observer.observe(v));
+}
+
 /* ---------- Filtro por grupo ----------
    Un contenedor con botones [data-filter="algo"] (y uno con data-filter="todos")
    muestra sólo los bloques [data-group="algo"]; "todos" los muestra a todos.
@@ -587,6 +625,9 @@ function initAccordionAnchors() {
     const det = destino && destino.closest('details');
     if (!det) return;
     det.open = true;
+    // sin la animación de aparición: si no, el bloque sube un poco después de
+    // haber hecho el scroll y queda tapado por el encabezado
+    det.classList.remove("reveal");
     // esperar un cuadro: al abrirse cambia el alto de la página
     requestAnimationFrame(() => destino.scrollIntoView({ block: 'start' }));
   }
