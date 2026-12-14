@@ -251,6 +251,9 @@
     grid-template-columns: repeat(6, 1fr);
     > * { grid-column: span 2; }
     > :nth-child(4) { grid-column: 3 / span 2; }
+    // Con 5 trámites: 3 arriba y los 2 de abajo centrados.
+    > :nth-child(4):nth-last-child(2) { grid-column: 2 / span 2; }
+    > :nth-child(5):last-child { grid-column: 4 / span 2; }
   }
 }
 

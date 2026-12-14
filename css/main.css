@@ -3932,6 +3932,12 @@ textarea:focus-visible {
   .me-tramite-row > :nth-child(4) {
     grid-column: 3/span 2;
   }
+  .me-tramite-row > :nth-child(4):nth-last-child(2) {
+    grid-column: 2/span 2;
+  }
+  .me-tramite-row > :nth-child(5):last-child {
+    grid-column: 4/span 2;
+  }
 }
 
 .me-select-icon {
@@ -7135,6 +7141,11 @@ section > .container > .insc-title:first-child {
   }
 }
 @media (max-width: 799px) {
+  .ni-tramite-row > .ni-tramite:nth-last-child(2):nth-child(odd) {
+    grid-column: 1/-1;
+    justify-self: center;
+    width: calc(50% - 0.8rem / 2);
+  }
   .ni-tramite-row > .ni-tramite:last-child {
     grid-column: 1/-1;
     justify-self: center;
@@ -7152,6 +7163,19 @@ section > .container > .insc-title:first-child {
     margin-left: -16px;
     margin-right: -16px;
     aspect-ratio: 1/1;
+  }
+}
+@media (max-width: 799px) {
+  .me-tramite-row > .me-tramite:nth-last-child(2):nth-child(odd) {
+    grid-column: 1/-1;
+    justify-self: center;
+    width: calc(50% - 0.8rem / 2);
+  }
+  .me-tramite-row > .me-tramite:last-child {
+    grid-column: 1/-1;
+    justify-self: center;
+    width: 100%;
+    max-width: 340px;
   }
 }
 @media (max-width: 799px) {

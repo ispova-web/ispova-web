@@ -508,6 +508,11 @@
 // ocupa las 2 columnas, centrado, y su cartel es más ancho para que el mail se lea
 // entero en una sola línea.
 @include below(799px) {
+  .ni-tramite-row > .ni-tramite:nth-last-child(2):nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - #{$space-2} / 2);
+  }
   .ni-tramite-row > .ni-tramite:last-child {
     grid-column: 1 / -1;
     justify-self: center;
@@ -528,6 +533,22 @@
     margin-left: -16px;
     margin-right: -16px;
     aspect-ratio: 1 / 1;
+  }
+}
+
+// Modalidad Especial, celu: el Email queda en la última fila, a todo el ancho y
+// centrado (y el trámite anterior, si queda solo, también centrado).
+@include below(799px) {
+  .me-tramite-row > .me-tramite:nth-last-child(2):nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - #{$space-2} / 2);
+  }
+  .me-tramite-row > .me-tramite:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 340px;
   }
 }
 
