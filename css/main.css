@@ -2165,6 +2165,92 @@ textarea:focus-visible {
   transform: scale(1.1);
 }
 
+.himno-col {
+  min-width: 0;
+}
+
+.himno-print-btn {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.2rem;
+}
+.himno-print-btn .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.himno-print-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.himno-print-head,
+.himno-print-foot {
+  display: none;
+}
+
+@media print {
+  body:has(.himno-lyrics) {
+    background: #fff;
+  }
+  body:has(.himno-lyrics) .site-header, body:has(.himno-lyrics) .site-footer, body:has(.himno-lyrics) .page-hero, body:has(.himno-lyrics) .back-to-top,
+  body:has(.himno-lyrics) .himno-print-btn, body:has(.himno-lyrics) .himno-layout > :not(.himno-col) {
+    display: none !important;
+  }
+  body:has(.himno-lyrics) section {
+    padding: 0 !important;
+  }
+  body:has(.himno-lyrics) .container {
+    max-width: none;
+    padding: 0;
+  }
+  body:has(.himno-lyrics) .himno-layout {
+    display: block;
+  }
+  body:has(.himno-lyrics) .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  body:has(.himno-lyrics) .himno-print-head {
+    display: block;
+    text-align: center;
+  }
+  body:has(.himno-lyrics) .himno-print-head img {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 4px;
+  }
+  body:has(.himno-lyrics) .himno-print-head p {
+    margin: 0;
+    font-size: 10pt;
+    letter-spacing: 0.12em;
+    color: #000;
+  }
+  body:has(.himno-lyrics) .himno-print-head h2 {
+    margin: 2px 0 10px;
+    font-size: 18pt;
+    color: #000;
+  }
+  body:has(.himno-lyrics) .himno-lyrics {
+    max-height: none;
+    overflow: visible;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    background: none;
+    color: #000;
+    text-align: center;
+    font-size: 11.5pt;
+    line-height: 1.45;
+  }
+  body:has(.himno-lyrics) .himno-print-foot {
+    display: block;
+    margin-top: 14px;
+    text-align: center;
+    font-size: 10pt;
+    color: #000;
+  }
+}
 .ni-zone {
   border-radius: 26px;
   padding: 1.8rem;
@@ -6240,7 +6326,7 @@ section > .container > .insc-title:first-child {
   overflow: hidden;
 }
 .es-foto__img::before {
-  content: "Foto — a subir";
+  content: "Cargando…";
   position: absolute;
   inset: 0;
   display: grid;
@@ -6252,6 +6338,9 @@ section > .container > .insc-title:first-child {
   color: #6B6058;
   border: 2px dashed #E9DCC9;
   border-radius: inherit;
+}
+.es-foto__img:not(:has(img:not([src=""])))::before {
+  content: "Foto — a subir";
 }
 .es-foto__img img {
   position: relative;

@@ -123,9 +123,9 @@
   background: $color-paper;
   overflow: hidden;
 
-  // Cartel hasta que la foto tenga link (la foto lo tapa cuando se carga).
+  // Cartel que se ve mientras la foto se descarga (la foto lo tapa cuando llega).
   &::before {
-    content: "Foto — a subir";
+    content: "Cargando…";
     position: absolute;
     inset: 0;
     display: grid;
@@ -138,6 +138,9 @@
     border: 2px dashed $color-line;
     border-radius: inherit;
   }
+
+  // Si el recuadro todavía no tiene ningún link de foto cargado.
+  &:not(:has(img:not([src=""])))::before { content: "Foto — a subir"; }
 
   img {
     position: relative;
